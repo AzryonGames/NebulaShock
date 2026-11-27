@@ -1,0 +1,31 @@
+NEBULASHOCK - GitHub Pages deployment guide
+
+Repository: https://github.com/AzryonInc/NebulaShock
+Published site: https://azryoninc.github.io/NebulaShock/
+
+BUILD CONFIGURATION
+- The Vite configuration detects GITHUB_REPOSITORY in GitHub Actions.
+- For AzryonInc/NebulaShock it sets base: /NebulaShock/ automatically.
+- The workflow builds the React/Vite game, uploads dist/, and deploys it to GitHub Pages.
+
+UPLOAD
+1. Extract the ZIP file.
+2. Open the NEBULASHOCK folder.
+3. Upload the CONTENTS of that folder to the ROOT of the existing NebulaShock repository.
+4. Include the hidden .github folder. The workflow path must be:
+   .github/workflows/deploy.yml
+5. Commit the changes to the main branch.
+
+REQUIRED ONE-TIME GITHUB SETTINGS
+1. Repository visibility: Public (required for GitHub Free for Organizations).
+2. Organization AzryonInc: an organization owner must go to Settings > Member privileges > Pages creation and allow Public publishing.
+3. Repository AzryonInc/NebulaShock: Settings > Pages > Build and deployment > Source = GitHub Actions.
+4. Repository Settings > Actions > General: ensure Actions are enabled and workflow permissions allow the deployment permissions declared in deploy.yml.
+
+DEPLOYMENT CHECK
+- Open the repository Actions tab.
+- Run or re-run "Deploy NEBULASHOCK".
+- On success, visit https://azryoninc.github.io/NebulaShock/.
+
+IF YOU SEE HTTP 404 AT actions/deploy-pages
+This is not caused by the punycode deprecation warning. Check that Pages is enabled for the repository and that the AzryonInc organization allows Public Pages publishing. An organization owner may need to change the Pages creation setting. A workflow file cannot bypass an organization-level restriction.
